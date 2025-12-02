@@ -48,3 +48,25 @@ if __name__ == "__main__":
         print(f"-> Đã thêm bài hát '{title}' của '{artist}' vào playlist.")
     except ValueError:
         print("-> Lỗi: Thời lượng phải là số nguyên (ví dụ: 240).")
+        def view_playlist():
+    print("\n--- DANH SÁCH PHÁT ---")
+    if not songs:
+        print("Playlist hiện đang trống.")
+    else:
+        print(f"Tổng số bài hát: {len(songs)}")
+        print("-" * 30)
+        # Duyệt qua list songs và in thông tin theo định dạng yêu cầu
+        for i, song in enumerate(songs, 1):
+            print(f"{i}. {song['title']} - {song['artist']} ({song['duration']}s)")
+        print("-" * 30)
+        def main():
+    while True:
+        # ... (menu giữ nguyên)
+        
+        # ...
+        elif choice == '2':
+            view_playlist() # <--- Cập nhật dòng này
+        elif choice == '3':
+            print("Chức năng tìm bài hát đang được phát triển...") # Giữ nguyên khung cũ
+        # ...
+        
