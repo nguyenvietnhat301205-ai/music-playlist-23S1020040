@@ -36,4 +36,30 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # Đặt hàm này sau hàm view_playlist()
+def search_by_artist():
+    print("\n--- TÌM BÀI HÁT THEO CA SĨ ---")
+    if not songs:
+        print("Playlist trống, không thể tìm kiếm.")
+        return
+
+    search_name = input("Nhập tên ca sĩ cần tìm: ").strip().lower()
+    
+    # Tìm kiếm không phân biệt chữ hoa/thường
+    found_songs = [s for s in songs if search_name in s['artist'].lower()]
+    
+    if found_songs:
+        print(f"\n-> Tìm thấy {len(found_songs)} bài hát của ca sĩ/có từ khóa '{search_name}':")
+        for song in found_songs:
+             print(f"- {song['title']} ({song['duration']}s)")
+    else:
+        print(f"-> Không tìm thấy bài hát nào chứa tên '{search_name}'.")
+
+# Cập nhật trong hàm main()
+def main():
+    while True:
+        # ...
+        elif choice == '3':
+            search_by_artist() # <--- Cập nhật dòng này
+        # ...
     
