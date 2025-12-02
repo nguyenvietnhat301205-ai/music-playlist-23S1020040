@@ -36,4 +36,15 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
+    def add_song():
+    print("\n--- THÊM BÀI HÁT MỚI ---")
+    title = input("Nhập tên bài hát: ")
+    artist = input("Nhập tên ca sĩ: ")
+    try:
+        duration = int(input("Nhập thời lượng (giây): "))
+        # Lưu bài hát dưới dạng Dictionary
+        song = {'title': title, 'artist': artist, 'duration': duration}
+        songs.append(song)
+        print(f"-> Đã thêm bài hát '{title}' của '{artist}' vào playlist.")
+    except ValueError:
+        print("-> Lỗi: Thời lượng phải là số nguyên (ví dụ: 240).")
